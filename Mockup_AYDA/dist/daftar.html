@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#181815">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Buat akun peserta AYDA Awards Indonesia untuk mendaftar, mengunggah karya, dan memantau penjurian.">
+  <title>Buat akun — AYDA Awards Indonesia</title>
+  <link rel="icon" href="assets/ayda-favicon.png?v=2" type="image/png" sizes="88x96">
+  <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="akun.css?v=1">
+  <script src="akun.js?v=1" defer></script>
+</head>
+<body class="account-page">
+  <svg class="button-shapes" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <clipPath id="button-icon-shape" clipPathUnits="objectBoundingBox">
+        <path d="M.316 0H.725C.877 0 1 .125 1 .278V.722C1 .875 .877 1 .725 1H.25C.091 1 -.004 .871 .019 .719L.097 .239C.121 .102 .196 0 .316 0Z"/>
+      </clipPath>
+    </defs>
+  </svg>
+  <a class="skip-link" href="#main">Langsung ke isi</a>
+  <header class="site-header" id="site-header">
+    <div class="shell header-inner">
+      <a href="index.html" class="brand" aria-label="AYDA Awards Indonesia, beranda"><img src="assets/ayda-logo.png" alt="AYDA Awards" width="529" height="214"></a>
+      <nav id="main-nav" class="main-nav" aria-label="Navigasi utama">
+        <a href="index.html#tentang">Tentang AYDA</a>
+        <a href="index.html#kompetisi">Kompetisi</a>
+        <a href="index.html#pemenang">Para Pemenang</a>
+        <a href="index.html#berita">Media</a>
+        <a href="https://www.ayda-indonesia.com/contact-us/" target="_blank" rel="noopener">Kontak</a>
+      </nav>
+      <a class="button header-action" href="masuk.html"><span class="button-label">Masuk</span><span class="button-icon" aria-hidden="true"><i class="arrow"></i></span></a>
+      <button class="menu-toggle" type="button" hidden aria-label="Buka menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="account-hero dark" aria-labelledby="page-title">
+      <div class="shell">
+        <p class="label">Akun peserta</p>
+        <h1 id="page-title">Buat akun</h1>
+        <p class="lead">Satu akun untuk mendaftar AYDA Indonesia 2027/28, mengunggah karya, dan memantau penjurian.</p>
+      </div>
+    </section>
+
+    <div class="account-body">
+      <div class="shell auth-grid">
+        <form class="form-card" method="post" action="akun.html" data-next="akun.html" aria-labelledby="page-title">
+          <div class="field">
+            <label class="label field-label" for="daftar-nama">Nama lengkap</label>
+            <input class="input" id="daftar-nama" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label class="label field-label" for="daftar-email">Email</label>
+            <input class="input" id="daftar-email" name="email" type="email" autocomplete="email" placeholder="nama@email.com" required>
+          </div>
+          <div class="field">
+            <label class="label field-label" for="daftar-wa">Nomor WhatsApp</label>
+            <input class="input" id="daftar-wa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xx xxxx xxxx" required>
+          </div>
+          <div class="field">
+            <label class="label field-label" for="daftar-kampus">Perguruan tinggi</label>
+            <input class="input" id="daftar-kampus" name="campus" type="text" autocomplete="organization" placeholder="Nama kampus" required>
+          </div>
+          <fieldset class="field choice-group">
+            <legend class="label field-label">Kategori</legend>
+            <div class="choice-grid">
+              <label class="choice"><input type="radio" name="category" value="arsitektur" required> Arsitektur</label>
+              <label class="choice"><input type="radio" name="category" value="desain-interior"> Desain Interior</label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label class="label field-label" for="daftar-sandi">Kata sandi</label>
+            <div class="password-field">
+              <input class="input" id="daftar-sandi" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="daftar-sandi-hint">
+              <button class="password-toggle" type="button" aria-controls="daftar-sandi" aria-pressed="false" data-password-toggle hidden>Tampilkan</button>
+            </div>
+            <p class="field-hint" id="daftar-sandi-hint">Minimal 8 karakter.</p>
+          </div>
+          <label class="check"><input type="checkbox" name="terms" required> <span>Saya sudah membaca ketentuan di <a href="assets/entry-kit-2026-global.pdf" target="_blank" rel="noopener">Entry Kit</a> dan menyetujuinya.</span></label>
+          <div class="form-actions">
+            <button class="button" type="submit"><span class="button-label">Buat akun</span><span class="button-icon" aria-hidden="true"><i class="arrow"></i></span></button>
+            <p class="form-switch">Sudah punya akun? <a href="masuk.html">Masuk</a></p>
+          </div>
+        </form>
+
+        <aside class="auth-aside" aria-labelledby="aside-title">
+          <div>
+            <h2 id="aside-title">Setelah akun dibuat</h2>
+            <ol class="entry-steps" role="list">
+              <li><h3>Siapkan berkas</h3><p>Susun pernyataan konsep, presentation board, dan gambar pendukung.</p></li>
+              <li><h3>Unggah karya</h3><p>Kirim lewat akun peserta sebelum tenggat.</p></li>
+              <li><h3>Penjurian</h3><p>Juri menilai karya pada November–Desember 2027.</p></li>
+            </ol>
+          </div>
+          <div class="deadline-note"><time datetime="2027-10-15">15 Okt 2027</time><strong>Batas pengumpulan karya</strong></div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer dark">
+    <div class="shell">
+      <div class="footer-grid">
+        <div><a href="index.html" class="brand" aria-label="AYDA Awards Indonesia, beranda"><img src="assets/ayda-logo.png" alt="AYDA Awards" width="529" height="214"></a><p>Kompetisi desain mahasiswa oleh Nippon Paint Indonesia.</p></div>
+        <div><h2 class="label">Kompetisi</h2><a href="index.html#kompetisi">Tema dan kategori</a><a href="index.html#hadiah">Hadiah</a><a href="index.html#jadwal">Jadwal</a></div>
+        <div><h2 class="label">Peserta</h2><a href="daftar.html">Daftar</a><a href="masuk.html">Masuk</a><a href="index.html#pemenang">Karya pemenang</a></div>
+        <div><h2 class="label">AYDA Indonesia</h2><a class="footer-contact" href="https://www.ayda-indonesia.com/contact-us/" target="_blank" rel="noopener">Hubungi panitia <span class="arrow arrow-diagonal" aria-hidden="true"></span></a><a href="index.html#berita">Berita &amp; acara</a></div>
+      </div>
+      <div class="footer-meta">
+        <span>© 2027 Nippon Paint Indonesia</span>
+        <nav class="footer-social" aria-label="Media sosial">
+          <a href="https://www.instagram.com/ayda.international/" target="_blank" rel="noopener" aria-label="Instagram AYDA International">Instagram</a>
+          <a href="https://www.facebook.com/AYDAIndonesia/" target="_blank" rel="noopener" aria-label="Facebook AYDA Indonesia">Facebook</a>
+          <a href="https://www.youtube.com/channel/UCxjbR77FBiuC8d1Vc5-IQ7g" target="_blank" rel="noopener" aria-label="YouTube AYDA International">YouTube</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

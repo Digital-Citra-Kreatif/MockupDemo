@@ -1,0 +1,238 @@
+/* Halaman akun peserta: masuk.html, daftar.html, akun.html.
+   Dimuat setelah style.css dan hanya memakai token serta komponen yang sudah ada di sana. */
+
+.account-page { display: flex; min-height: 100vh; flex-direction: column; }
+.account-page main { flex: 1; }
+.account-page button.button { padding: 0; border: 0; background: none; color: inherit; }
+/* Di beranda tombol ini selalu di atas latar gelap. Di permukaan terang, kotak panahnya dibuat gelap supaya tetap terlihat. */
+.account-body .button { --icon-fill: var(--ink); }
+.account-body .button-icon { color: var(--paper); }
+.account-body .button:is(:hover, :focus-visible) { --icon-fill: #3b372f; }
+.account-body .button:active { --icon-fill: #4a453b; }
+
+/* Pita judul gelap, tempat header absolut menumpang seperti di hero beranda. */
+.account-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: calc(5.6rem + clamp(2rem, 5vw, 3.75rem)) clamp(2.25rem, 4.5vw, 3.5rem);
+}
+.account-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #181815 15%, #181815e6 50%, #1818159c),
+    url("assets/closing-architecture.jpg") center 42% / cover;
+}
+.account-hero .label { color: #e0ba76; }
+.account-hero h1 { margin: .75rem 0 0; font-size: clamp(2.75rem, 5.4vw, 4.75rem); line-height: 1.02; }
+.account-hero .lead { margin-top: .85rem; color: #d9d4c7; }
+
+.account-body { padding-block: clamp(2.5rem, 5.5vw, 4.5rem) clamp(3.5rem, 7vw, 6rem); }
+
+/* Masuk & daftar: formulir di kiri, info pendek di kanan. */
+.auth-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 36rem) minmax(0, 1fr);
+  gap: clamp(2rem, 8vw, 7.5rem);
+  align-items: start;
+}
+.form-card {
+  display: grid;
+  gap: 1.15rem;
+  padding: clamp(1.35rem, 3vw, 2.25rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  scroll-margin-top: 7rem;
+}
+.form-card h2 { font-size: clamp(1.45rem, 2.2vw, 1.85rem); line-height: 1.15; }
+.form-intro { margin-top: -.45rem; color: var(--muted); font-size: .95rem; }
+.field { display: grid; gap: .5rem; min-width: 0; }
+.field-label { color: var(--muted); }
+.field-hint { color: var(--muted); font-size: .82rem; line-height: 1.45; }
+.input {
+  width: 100%;
+  min-height: 3.125rem;
+  padding: .75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  transition: border-color var(--ease), background var(--ease);
+}
+.input::placeholder { color: #8f8879; }
+.input:hover { border-color: #b8ac94; }
+.input:focus-visible { outline: 2px solid var(--bronze); outline-offset: 2px; border-color: var(--bronze); background: var(--white); }
+.input:user-invalid { border-color: #a5432f; }
+
+.password-field { position: relative; }
+.password-field .input { padding-right: 7.25rem; }
+.password-toggle {
+  position: absolute;
+  inset: .2rem .2rem .2rem auto;
+  padding-inline: .85rem;
+  border: 0;
+  border-radius: .6rem;
+  background: transparent;
+  color: var(--bronze);
+  font: 550 .66rem/1 var(--label-font);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  transition: background var(--ease);
+}
+.password-toggle:hover { background: var(--sand); }
+
+.check { display: flex; align-items: flex-start; gap: .65rem; font-size: .92rem; line-height: 1.5; cursor: pointer; }
+.check input { flex: none; width: 1.1rem; height: 1.1rem; margin: .17rem 0 0; accent-color: var(--bronze); cursor: pointer; }
+.check a, .section-note a { text-decoration-color: #78571f77; text-underline-offset: .25em; }
+.check a:hover, .section-note a:hover { color: var(--bronze); }
+.form-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; }
+.form-row .check { align-items: center; min-height: 2.75rem; }
+.form-row .check input { margin: 0; }
+
+.choice-group { margin: 0; padding: 0; border: 0; }
+.choice-group legend { margin-bottom: .5rem; padding: 0; }
+.choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.choice {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  min-height: 3.125rem;
+  padding: .7rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  background: var(--paper);
+  font-weight: 520;
+  cursor: pointer;
+  transition: border-color var(--ease), background var(--ease);
+}
+.choice input { flex: none; width: 1.05rem; height: 1.05rem; margin: 0; accent-color: var(--bronze); cursor: pointer; }
+.choice input:focus-visible { outline: none; }
+.choice:hover { border-color: #b8ac94; }
+.choice:has(input:checked) { border-color: #a88b55; background: #ece5d7; }
+.choice:has(input:focus-visible) { outline: 2px solid var(--bronze); outline-offset: 2px; }
+
+.form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; padding-top: .35rem; }
+.form-switch { color: var(--muted); font-size: .92rem; }
+.form-switch a { color: var(--ink); font-weight: 520; text-decoration-color: #78571f77; text-underline-offset: .3em; }
+.form-switch a:hover { color: var(--bronze); text-decoration-color: currentColor; }
+.form-success { padding: .85rem 1rem; border-radius: .75rem; background: #e2d4b7; color: #4d3713; font-size: .95rem; }
+
+/* "Lupa kata sandi" tampil lewat :target, tanpa halaman tambahan. */
+.auth-reset { display: none; }
+.auth-reset:target { display: grid; }
+.auth-panels:has(.auth-reset:target) .auth-login { display: none; }
+
+.auth-aside { display: grid; gap: clamp(1.75rem, 3.5vw, 2.5rem); align-content: start; max-width: 32rem; }
+.auth-aside h2 { font-size: clamp(1.45rem, 2.2vw, 1.85rem); line-height: 1.15; }
+.auth-aside h2 + p { margin-top: .55rem; color: var(--muted); }
+.auth-aside .text-link { margin-top: .35rem; }
+.auth-aside .entry-steps { grid-template-columns: minmax(0, 1fr); margin-top: 1.15rem; }
+.entry-steps h3 { font-size: 1rem; font-weight: 650; }
+.deadline-note {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: .35rem 1.25rem;
+  padding: .9rem 1.15rem;
+  border-radius: .6rem;
+  background: var(--ink);
+  color: #f1c777;
+}
+.deadline-note time { font-size: .89rem; font-weight: 510; }
+.deadline-note strong { color: var(--paper); }
+
+/* Akun saya: status di kiri, karya dan data di kanan. */
+.account-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: clamp(2rem, 6vw, 5.5rem);
+  align-items: start;
+}
+.account-title { font-size: clamp(1.6rem, 2.6vw, 2.25rem); line-height: 1.12; }
+.account-grid .section-note { margin-top: .45rem; }
+.account-progress { margin-top: 1.4rem; }
+.schedule-list .is-done::before { border-color: #916c30; background: #916c30; }
+.schedule-list .is-done > :last-child { color: var(--ink); }
+.schedule-list .is-current { border-radius: .6rem; background: #e2d4b7; color: #654719; }
+.schedule-list .is-current::before { border-color: #916c30; background: var(--paper); box-shadow: 0 0 0 3px #916c3033; }
+.schedule-list .is-current > :last-child { color: var(--ink); }
+.schedule-list .is-current,
+.schedule-list .is-current + li { border-top-color: transparent; }
+
+.account-side { display: grid; gap: 1rem; }
+.account-card { padding: clamp(1.3rem, 2.6vw, 2rem); border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+.account-card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; }
+.account-card h2 { font-size: clamp(1.3rem, 1.9vw, 1.6rem); line-height: 1.2; }
+.account-card-head + p { margin-top: .55rem; color: var(--muted); font-size: .95rem; }
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .45rem .7rem;
+  border-radius: 999px;
+  background: #e2d4b7;
+  color: #654719;
+  font: 550 .66rem/1 var(--label-font);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.status-pill::before { content: ""; width: .38rem; aspect-ratio: 1; border-radius: 50%; background: currentColor; }
+.status-pill.is-done { background: var(--ink); color: #f1c777; }
+
+.upload-list { display: grid; margin: 1.1rem 0 0; padding: 0; list-style: none; }
+.upload-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .3rem 1rem;
+  padding-block: .85rem;
+  border-top: 1px solid var(--line);
+}
+.upload-item:last-child { border-bottom: 1px solid var(--line); }
+.upload-item strong { font-weight: 560; }
+.upload-item small { display: block; margin-top: .1rem; color: var(--muted); font-size: .82rem; line-height: 1.4; }
+.upload-file { grid-column: 1 / -1; color: var(--muted); font-size: .84rem; overflow-wrap: anywhere; }
+.upload-file.is-set { color: var(--ink); }
+.file-pick {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  border: 1px solid #c9bda6;
+  border-radius: .7rem;
+  background: var(--paper);
+  font: 550 .66rem/1 var(--label-font);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color var(--ease), background var(--ease);
+}
+.file-pick:hover { border-color: var(--bronze); background: #efeadf; }
+.file-pick input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.file-pick:has(input:focus-visible) { outline: 2px solid var(--bronze); outline-offset: 2px; }
+.upload-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: 1.25rem; }
+
+.profile-list { display: grid; margin-top: 1rem; }
+.profile-list div { display: grid; grid-template-columns: minmax(7.5rem, .8fr) 1.2fr; gap: .2rem 1rem; padding-block: .7rem; border-top: 1px solid var(--line); }
+.profile-list dt { padding-top: .2rem; color: var(--muted); font: 500 .66rem/1.6 var(--label-font); letter-spacing: .1em; text-transform: uppercase; }
+.profile-list dd { margin: 0; font-size: .95rem; overflow-wrap: anywhere; }
+
+@media (max-width: 850px) {
+  .account-hero { padding-top: calc(4.7rem + clamp(1.75rem, 6vw, 2.75rem)); }
+  .auth-grid, .account-grid { grid-template-columns: minmax(0, 1fr); }
+  .auth-aside { max-width: none; }
+}
+@media (max-width: 600px) {
+  .account-hero { padding-top: calc(4.25rem + 1.75rem); }
+  .choice-grid { grid-template-columns: minmax(0, 1fr); }
+  .profile-list div { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
+}
